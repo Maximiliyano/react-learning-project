@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 
 import { CORE_CONCEPTS, EXAMPLES } from './data';
 
@@ -26,22 +26,17 @@ export default function App() {
       </div>
     );
   }
-
+  
   return (
-    <div>
+    <>
       <Header />
       <main>
         <section id="core-concepts">
           <h2>Core Concepts</h2>
           <ul>
-            <CoreConcept
-              image={CORE_CONCEPTS[0].image}
-              description={CORE_CONCEPTS[0].description}
-              title={CORE_CONCEPTS[0].title}
-            />
-            <CoreConcept {...CORE_CONCEPTS[1]} />
-            <CoreConcept {...CORE_CONCEPTS[2]} />
-            <CoreConcept {...CORE_CONCEPTS[3]} />
+            {CORE_CONCEPTS.map((cc, key) => (
+              <CoreConcept key={key} {...cc} />
+            ))}
           </ul>
         </section>
         <section id='examples'>
@@ -75,6 +70,6 @@ export default function App() {
             {tabContent}
         </section>
       </main>
-    </div>
+    </>
   );
 }
